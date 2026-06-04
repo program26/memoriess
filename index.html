@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OUR MEMORIES V2 PREMIUM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#D4AF37}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{background:#000;overflow:hidden;color:#fff}
+#bg{position:fixed;inset:0;background-size:cover;background-position:center;filter:blur(90px);transform:scale(1.5)}
+#bg:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.9))}
+.viewer{height:100vh;width:100vw;position:relative}
+.slide{position:absolute;inset:0;opacity:0;transition:1.5s}
+.slide.active{opacity:1}
+.slide img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:90%;height:78vh;max-width:430px;object-fit:cover;border-radius:34px;border:1px solid rgba(212,175,55,.3);box-shadow:0 0 60px rgba(212,175,55,.18),0 30px 90px rgba(0,0,0,.7)}
+.title{position:absolute;bottom:90px;width:100%;text-align:center;color:var(--gold);letter-spacing:5px;font-weight:600;z-index:20}
+.subtitle{position:absolute;bottom:60px;width:100%;text-align:center;z-index:20}
+.progress{position:absolute;top:0;left:0;width:100%;height:4px;background:#222;z-index:30}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff0a0)}
+.counter,.music{position:absolute;top:20px;z-index:30;background:rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.counter{left:20px;padding:10px 15px;border-radius:99px;color:var(--gold)}
+.music{right:20px;width:52px;height:52px;border:none;border-radius:50%;color:var(--gold)}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#000;z-index:999}
+#start button{padding:18px 28px;border:none;border-radius:99px;background:var(--gold);font-weight:bold}
+.star{position:absolute;width:2px;height:2px;background:gold;border-radius:50%;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-10px)}to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<div id="start">
+<h1 style="margin-bottom:20px;color:#D4AF37">OUR MEMORIES</h1>
+<button onclick="startMemories()">Tap To Start ✨</button>
+</div>
+
+<div id="bg"></div>
+
+<div class="viewer">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="counter"><span id="cur">1</span>/<span id="tot">1</span></div>
+<button class="music" id="musicBtn">♫</button>
+<div id="slides"></div>
+<div class="title">OUR MEMORIES</div>
+<div class="subtitle">Forever & Always ✨</div>
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const photos=["foto1.jpeg","foto2.jpeg","foto3.JPG","foto4.JPG","foto5.JPG"];
+const slidesWrap=document.getElementById('slides');
+photos.forEach((p,i)=>{
+ let d=document.createElement('div');
+ d.className=i===0?'slide active':'slide';
+ d.innerHTML=`<img src="${p}">`;
+ slidesWrap.appendChild(d);
+});
+
+for(let i=0;i<70;i++){
+ let s=document.createElement('div');
+ s.className='star';
+ s.style.left=Math.random()*100+'vw';
+ s.style.animationDuration=(4+Math.random()*8)+'s';
+ s.style.animationDelay=Math.random()*8+'s';
+ document.body.appendChild(s);
+}
+
+const slides=document.querySelectorAll('.slide');
+let current=0;
+tot.textContent=photos.length;
+
+function update(){
+ slides.forEach(x=>x.classList.remove('active'));
+ slides[current].classList.add('active');
+ bg.style.backgroundImage=`url('${photos[current]}')`;
+ cur.textContent=current+1;
+ bar.style.transition='none';
+ bar.style.width='0%';
+ setTimeout(()=>{bar.style.transition='4.5s linear';bar.style.width='100%';},50);
+}
+
+function next(){
+ current=(current+1)%photos.length;
+ update();
+}
+
+setInterval(next,4500);
+update();
+
+function startMemories(){
+ document.getElementById('start').style.display='none';
+ music.play().catch(()=>{});
+}
+
+musicBtn.onclick=()=>{
+ if(music.paused){music.play();musicBtn.innerHTML='❚❚';}
+ else{music.pause();musicBtn.innerHTML='♫';}
+}
+</script>
+</body>
+</html>
